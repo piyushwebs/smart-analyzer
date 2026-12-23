@@ -1,4 +1,4 @@
-const emptyHref = require("./rules/html/EmptyHref");
+const emptyHref = require("./rules/html/emptyHref");
 const multipleH1 = require("./rules/html/multipleH1");
 const missingCharset = require("./rules/html/missingCharSet");
 
