@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./HomePage.css";
 import HomeFoot from "./HomeFoot";
 import { useNavigate } from "react-router-dom";
+import API_URL from "../../config/api";
 
 const HomePage = () => {
   const [url, setUrl] = useState("");
@@ -33,7 +34,7 @@ const HomePage = () => {
 
     try {
       // API call to backend
-      const response = await fetch("http://localhost:1104/api/analyse", {
+      const response = await fetch(`${API_URL}/api/analyse`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

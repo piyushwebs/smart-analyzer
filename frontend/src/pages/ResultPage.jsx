@@ -1,6 +1,7 @@
 import './ResultPage.css';
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import API_URL from "../../config/api";
 
 function ResultPage() {
   const { scanId } = useParams();
@@ -10,7 +11,7 @@ function ResultPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:1104/api/analyse/${scanId}`)
+    fetch(`${API_URL}/api/analyse/${scanId}`)
       .then((res) => res.json())
       .then(setData);
   }, [scanId]);

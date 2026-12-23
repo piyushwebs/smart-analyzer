@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import './FixSuggestionPanel.css';
+import API_URL from "../../config/api";
+
 
 export const FixSuggestionPanel = ({ issue, onClose, scanId, index }) => {
   const [isAiExpanded, setIsAiExpanded] = useState(false);
@@ -24,7 +26,7 @@ export const FixSuggestionPanel = ({ issue, onClose, scanId, index }) => {
       try {
         const body = { mode: "chat", userQuestion: "Explain this accessibility issue and provide a fix in a concise way." };
         const response = await fetch(
-          `http://localhost:1104/api/ai/example/${scanId}/${index}`,
+          `${API_URL}/api/ai/example/${scanId}/${index}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -34,6 +36,7 @@ export const FixSuggestionPanel = ({ issue, onClose, scanId, index }) => {
         const data = await response.json();
         setAiExplanation(data.answer || "No response received.");
       } catch (err) {
+        console.error("Failed to generate AI response:", err);
         setAiExplanation("Failed to generate AI response. Please try again.");
       } finally {
         setIsAiLoading(false);

@@ -2,6 +2,7 @@ import './ViolationDetails.css';
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FixSuggestionPanel } from '../components/FixSuggestionPanel';
+import API_URL from "../../config/api";
 
 function ViolationDetails() {
   const { scanId, index } = useParams();
@@ -10,7 +11,7 @@ function ViolationDetails() {
   const [setMode] = useState();
 
   useEffect(() => {
-    fetch(`http://localhost:1104/api/analyse/${scanId}`)
+    fetch(`${API_URL}/api/analyse/${scanId}`)
       .then((res) => res.json())
       .then(data => {
         setData(data.violations[index])
