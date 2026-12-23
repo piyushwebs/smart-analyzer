@@ -8,6 +8,13 @@ const {analyseThroughRuleEngine} = require("./personal_rule_engine/index");
 // 4. Global browser instance to reuse across requests
 let globalBrowser = null;
 
+
+console.log("Puppeteer executable path:", puppeteer.executablePath());
+console.log(
+  "Chrome executable exists:",
+  require("fs").existsSync(puppeteer.executablePath())
+);
+
 const getBrowser = async () => {
   if (!globalBrowser) {
     globalBrowser = await puppeteer.launch({
