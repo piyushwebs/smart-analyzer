@@ -57,6 +57,7 @@ exports.scanPage = async (url) => {
   try {
     const browser = await getBrowser();
     page = await browser.newPage();
+    await page.setBypassCSP(true);
 
     // 2. Block unnecessary resources to speed up page load
     await page.setRequestInterception(true);
