@@ -16,7 +16,7 @@ console.log(
 );
 
 const getBrowser = async () => {
-  if (!globalBrowser) {
+  if (!globalBrowser || !globalBrowser.connected) {
     globalBrowser = await puppeteer.launch({
       headless: true, // Run headless for max speed
       args: [
@@ -99,14 +99,15 @@ exports.scanPage = async (url) => {
     // 3. Optimize axe-core execution
     const results = await page.evaluate(async () => {
       return await axe.run({
-        runOnly: {
-          type: 'tag',
-          values: ['wcag2a', 'wcag2aa'] // Only run necessary rules
-        },
-        rules: {
-          'color-contrast': { enabled: false } // Disable heavy color contrast rule
-        }
-      });
+  resultTypes: ['violations'],   // add this line
+  runOnly: {
+    type: 'tag',
+    values: ['wcag2a', 'wcag2aa']
+  },
+  rules: {
+    'color-contrast': { enabled: false }
+  }
+});
     });
     const summary = {
       passes: results.passes.length,
