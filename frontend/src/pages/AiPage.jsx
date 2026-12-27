@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import API_URL from "../../config/api";
 
 import "./AiPage.css";
 
@@ -20,13 +21,7 @@ function AiPage() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  useEffect(() => {
-    if (mode === "structured") {
-      fetchAi();
-    }
-  }, [mode]);
-
-  const fetchAi = async (userMessage = null) => {
+  const fetchAi = useCallback(async (userMessage = null) => {
     setLoading(true);
     setError("");
 
@@ -35,11 +30,11 @@ function AiPage() {
 
       const body =
         requestMode === "chat"
-          ? { mode: "chat", userQuestion: userMessage || question }
+          ? { mode: "chat", userQuestion: userMessage }
           : { mode: "structured" };
 
       const response = await fetch(
-        `http://localhost:1104/api/ai/example/${scanId}/${index}`,
+        `${API_URL}/api/ai/example/${scanId}/${index}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -60,12 +55,18 @@ function AiPage() {
         ...prev,
         { role: "ai", text: aiText },
       ]);
-    } catch (err) {
+    } catch {
       setError("Failed to get AI response");
     } finally {
       setLoading(false);
     }
-  };
+  }, [index, mode, scanId]);
+
+  useEffect(() => {
+    if (mode === "structured") {
+      fetchAi();
+    }
+  }, [fetchAi, mode]);
 
   const handleSubmit = () => {
     if (!question.trim()) return;
